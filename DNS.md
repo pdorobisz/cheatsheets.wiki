@@ -21,3 +21,7 @@ List of root-servers: http://www.root-servers.org/
 ## Top-level servers
 
 Maintain information about top-level domains (ccTLD - country codes, gTLD - generic). For example for _com._ domain these are _a.gtld-servers.net._ to _m.gtld-servers.net._.
+
+## Authoritative servers
+
+Contain information specific to the domain name it serves.
