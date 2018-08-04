@@ -9,3 +9,12 @@ Types of DNS servers:
 ## Recursive resolvers
 
 Responds for requests from clients and tracks down DNS record. Usually provided by ISP, other examples: Google (8.8.8.8, 8.8.4.4), OpenDNS. It uses iterative or recursive types of queries to find domain's IP address by quering root and top-level servers. Uses cache to store query results for future use.
+
+## Root servers
+
+Responsible for root domain (labelled as an empty string), return addresses of top-level servers (e.g. .com, .org, .pl).
+
+There are 13 logical root servers named from _a.root-servers.net_ to _m.root-servers.net_. However, there are more than 600 physical servers in different locations which use anycast routing to distribute requests based on load and proximity.
+
+List of root-servers: http://www.root-servers.org/
+
