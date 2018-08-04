@@ -25,3 +25,15 @@ Maintain information about top-level domains (ccTLD - country codes, gTLD - gene
 ## Authoritative servers
 
 Contain information specific to the domain name it serves.
+
+## Important DNS records
+
+A - IPv4
+
+AAAA - IPv6
+
+CNAME - canonical name this name is alias for
+
+MX - mail service
+
+NS - authoritative DNS servers for this domain
