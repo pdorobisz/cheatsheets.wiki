@@ -105,6 +105,9 @@ dig
 # simple lookup
 dig google.com
 
+# short output
+dig google.com +short
+
 # query particular name server
 dig @8.8.8.8 google.com
 
@@ -114,7 +117,18 @@ dig google.com NS
 # get all available records
 dig google.com ANY
 
+# get names servers for "com." domain
+dig +short com ns
+
+# (default) get names servers for "." domain
+dig
+
 # reverse lookup
 dig -x 216.58.204.78
 
+# trace lookup
+dig google.com +trace
+
+# set timeout
+dig google.com +time=10
 ```
