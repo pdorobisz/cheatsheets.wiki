@@ -98,3 +98,23 @@ nslookup 10.20.30.40
 # set timeout
 nslookup -timeout=20 google.com
 ```
+
+dig
+
+```bash
+# simple lookup
+dig google.com
+
+# query particular name server
+dig @8.8.8.8 google.com
+
+# specify query type (NS record here)
+dig google.com NS
+
+# get all available records
+dig google.com ANY
+
+# reverse lookup
+dig -x 216.58.204.78
+
+```
