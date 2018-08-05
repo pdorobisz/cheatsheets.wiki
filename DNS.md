@@ -40,6 +40,8 @@ NS - authoritative DNS servers for this domain
 
 TXT - text record (used to associate arbitrary text with domain)
 
+PTR - pointer record, used for reverse lookup, added to reverse zone (e.g. 0.168.192.in-addr.arpa)
+
 ## Commands
 
 host
@@ -68,4 +70,10 @@ host -W 2 google.com
 
 # wait forever for response
 host -w google.com
+```
+
+nslookup
+
+```bash
+
 ```
