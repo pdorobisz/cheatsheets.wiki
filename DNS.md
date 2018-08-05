@@ -37,3 +37,35 @@ CNAME - canonical name this name is alias for
 MX - mail service
 
 NS - authoritative DNS servers for this domain
+
+TXT - text record (used to associate arbitrary text with domain)
+
+## Commands
+
+host
+
+```bash
+# simple lookup
+host google.com
+
+# specify query type (NS record here)
+host -t ns google.com
+
+# show all records, use verbose format
+host -a google.com
+
+# query particular name server
+host google.com ns1.google.com
+
+# non-recursive query (DNS server won't try to resolve name if it doesn't know it)
+host -r en.wikipedia.org 8.8.8.8
+
+# more verbose output
+host -v google.com
+
+# wait 2 seconds for response
+host -W 2 google.com
+
+# wait forever for response
+host -w google.com
+```
