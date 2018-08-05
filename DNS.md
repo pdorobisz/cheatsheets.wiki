@@ -53,6 +53,9 @@ host google.com
 # specify query type (NS record here)
 host -t ns google.com
 
+# show all records
+host -t any google.com
+
 # show all records, use verbose format
 host -a google.com
 
@@ -75,5 +78,23 @@ host -w google.com
 nslookup
 
 ```bash
+# simple lookup
+nslookup google.com
 
+# query particular name server
+nslookup google.com 8.8.8.8
+
+# specify query type (NS record here)
+nslookup -type=ns google.com
+# or:
+nslookup -query=ns google.com
+
+# get all available records
+nslookup -type=any google.com
+
+# reverse lookup
+nslookup 10.20.30.40
+
+# set timeout
+nslookup -timeout=20 google.com
 ```
