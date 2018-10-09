@@ -35,3 +35,26 @@ xmllint --format file.xml
 # format from std input
 xmllint --format -
 ```
+
+`xmlstartlet` can be used to extract data from XML file. It uses XSLT internally to transform given XML file.
+```bash
+# converting following XML file to csv (use secondary address only when primary one doesn't exist):
+# <users>
+#   <user>
+#     <firstName>John</firstName>
+#     <lastName>Smith</lastName>
+#     <addresses>
+#       <address type="primary">
+#         <town>London</town>
+#      </address>
+#       <address type="secondary">
+#         <town>Oxford</town>
+#       </address>
+#     </addresses>
+#   </user>
+# </users>
+xmlstarlet sel -t -m /users/user -o '"' -v 'firstName' -o '","' -v 'lastName' -o '",' --if 'addresses/address[@type="primary"]' -m 'addresses/address[@type="primary"][1]' -o '"' -v town -o '"' -b --else -m 'addresses/address[@type="secondary"][1]' -o '"' -v town -o '"' -b -b -n test.xml
+
+# use -C to display generated XSLT
+xmlstarlet sel -C -t -m /users/user -v 'firstName'
+```
