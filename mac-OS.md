@@ -30,5 +30,7 @@ pmset -g log # full power management log
 https://support.apple.com/en-gb/HT202824
 
 Apple menu () > Sleep - puts computer into sleep mode (lower power consumption, CPU in low-power mode, etc.)
+
 After being in sleep mode for 3 hours it enters **Standby** mode where it writes session to SSD disk and powers down some components.
+
 If computer is idle for long time or battery runs low it will enter _Safe Sleep_ mode where memory content is wrote to disk and computer is powered down.
