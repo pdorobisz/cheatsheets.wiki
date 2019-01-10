@@ -32,4 +32,15 @@ https://support.apple.com/en-gb/HT202824
 There are following modes:
 * Apple menu () > Sleep - puts computer into **Sleep** mode (lower power consumption, CPU in low-power mode, etc.)
 * After being in sleep mode for 3 hours it enters **Standby** mode where it writes session to SSD disk and powers down some components.
-* If computer is idle for long time or battery runs low it will enter **Safe Sleep** mode where memory content is wrote to disk and computer is powered down.
+* If computer is idle for long time or battery runs low it will enter **Safe Sleep** (hibernation) mode where memory content is wrote to disk and computer is powered down.
+
+**Safe Sleep** modes:
+* 0 - default on desktops, system will not back up memory to storage
+* 3 - default on laptops, system will store copy of memory on disk but memory will be powered so battery will eventually run out of power. If that happens system will restore from hibernate image
+* 25 - system will store copy of memory on disk and will power down memory. Use this for true hibernation.
+
+```sh
+pmset -g|grep hibernatemode # current hibernatemode
+sudo pmset -a hibernatemode 25 # set hibernatemode to 25
+```
+
