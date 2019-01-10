@@ -19,4 +19,6 @@ Power management is done by `System Preferences > Energy Saver` but advanced pow
 ```sh
 pmset -g # current settings
 pmset -g custom # settings for all power sources
+pmset -g pslog # power source (e.g. battery) logs
+pmset -g log # full power management log
 ```
