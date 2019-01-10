@@ -11,3 +11,12 @@ Log files locations:
 * User Reports: ~/Library/Logs/DiagnosticReports
 
 _Console_ is the app to view logs.
+
+# Power management
+
+Power management is done by `System Preferences > Energy Saver` but advanced power management settings can be manipulated only by `pmset` command line tool. All changes made through `pmset` are done per-system, not per-user so it must be run as root in order to modify any settings.
+
+```sh
+pmset -g # current settings
+pmset -g custom # settings for all power sources
+```
