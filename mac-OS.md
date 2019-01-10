@@ -44,3 +44,8 @@ pmset -g|grep hibernatemode # current hibernatemode
 sudo pmset -a hibernatemode 25 # set hibernatemode to 25
 ```
 
+To reduce memory drain while sleeping you should disable TCPKeepAlive feature - this will prevent Mac from connecting to network and checking for updates (e.g. email, calendar):
+```sh
+sudo pmset -a tcpkeepalive 0 # disable
+sudo pmset -a tcpkeepalive 1 # enable
+```
