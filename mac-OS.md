@@ -28,6 +28,7 @@ pmset -g log # full power management log
 ## Sleep/hibernation
 
 https://support.apple.com/en-gb/HT202824
+http://stuff.ttwedel.no/2017/08/secure-mac-osx-sleep.html
 
 There are following modes:
 * Apple menu () > Sleep - puts computer into **Sleep** mode (lower power consumption, CPU in low-power mode, etc.)
