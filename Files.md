@@ -76,8 +76,11 @@ Example file:
 }
 ```
 
-To extract all task names:
-
 ```bash
+# extract all task names from above file
 jq '.tasks[].name' file.json
+
+# pretty-print file
+jq '.' file.json
+cat file.json|jq
 ```
