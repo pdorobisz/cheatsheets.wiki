@@ -58,3 +58,26 @@ xmlstarlet sel -t -m /users/user -o '"' -v 'firstName' -o '","' -v 'lastName' -o
 # use -C to display generated XSLT
 xmlstarlet sel -C -t -m /users/user -v 'firstName'
 ```
+
+### Json files
+
+Example file:
+
+```json
+{
+  "tasks": [
+    {
+      "name": "task1"
+    },
+    {
+      "name": "task2"
+    }
+  ]
+}
+```
+
+To extract all task names:
+
+```bash
+jq '.tasks[].name' file.json
+```
