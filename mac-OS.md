@@ -67,6 +67,6 @@ sudo pmset -a gpuswitch <value>
 ```
 
 allowed values:
-* 0 - use low-performance card only (unless external screen is connected)
+* 0 - use low-performance card only (if external screen is already connected it will keep using high-performance card, if disconnected then external screen won't be detected when plugged in)
 * 1 - use high-performance card only
 * 2 - enable automatic switching
