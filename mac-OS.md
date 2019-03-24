@@ -50,3 +50,23 @@ To reduce memory drain while sleeping you should disable TCPKeepAlive feature - 
 sudo pmset -a tcpkeepalive 0 # disable
 sudo pmset -a tcpkeepalive 1 # enable
 ```
+
+## Graphic cards
+
+Some Macbooks Pro come with two graphic cards: integrated low-performance and discrete high-performance. You can enable switching graphic cards in Energy Settings and OS X switches to high-performance card when:
+
+* application that links against OpenGL is started
+* external display is connected (always because only high-performance card handles external displays!)
+
+To check which graphic card is currently in use open Activity Monitor, go to "Energy" tab and check bottom section. "Requires High Perf GPU" column on the same tab tells which app requires high-performance GPU.
+
+`pmset` allows GPU switching control:
+
+```sh
+sudo pmset -a gpuswitch <value>
+```
+
+allowed values:
+* 0 - use low-performance card only (unless external screen is connected)
+* 1 - use high-performance card only
+* 2 - enable automatic switching
