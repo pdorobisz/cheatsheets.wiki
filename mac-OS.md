@@ -53,12 +53,12 @@ sudo pmset -a tcpkeepalive 1 # enable
 
 ## Graphic cards
 
-Some Macbooks Pro come with two graphic cards: integrated low-performance and discrete high-performance. You can enable switching graphic cards in Energy Settings and OS X switches to high-performance card when:
+Some Macbooks Pro come with two graphics cards: integrated low-performance and discrete high-performance. You can enable switching graphics cards in Energy Settings and OS X switches to high-performance card when:
 
 * application that links against OpenGL is started
 * external display is connected (always because only high-performance card handles external displays!)
 
-To check which graphic card is currently in use open Activity Monitor, go to "Energy" tab and check bottom section. "Requires High Perf GPU" column on the same tab tells which app requires high-performance GPU.
+To check which graphics card is currently in use open Activity Monitor, go to "Energy" tab and check bottom section. "Requires High Perf GPU" column on the same tab tells which app requires high-performance GPU.
 
 `pmset` allows GPU switching control:
 
