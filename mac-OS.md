@@ -14,6 +14,27 @@ _Console_ is the app to view logs.
 
 ***
 
+# DNS
+
+## Different DNS servers for different domains
+
+Create `/etc/resolver/mydomain` file:
+
+```
+domain mydomain
+nameserver MYDOMAIN_NAMESERVER
+```
+
+Clean DNS cache:
+
+```sh
+sudo killall -HUP mDNSResponder
+```
+
+Don't use `dig`/`host`/`nslookup` for testing how OS uses DNS servers as they don't use system's resolver. You should rather use `dscacheutil` (`dscacheutil -q host -a name example.com`) or simply `ping`.
+
+***
+
 # Power management
 
 Power management is done by `System Preferences > Energy Saver` but advanced power management settings can be manipulated only by `pmset` command line tool. All changes made through `pmset` are done per-system, not per-user so it must be run as root in order to modify any settings.
