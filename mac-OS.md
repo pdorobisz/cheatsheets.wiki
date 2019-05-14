@@ -91,3 +91,9 @@ allowed values:
 * 0 - use low-performance card only (if external screen is already connected it will keep using high-performance card, if disconnected then external screen won't be detected when plugged in)
 * 1 - use high-performance card only
 * 2 - enable automatic switching
+
+# Menu bar
+
+List of menu extras that can be added to menu bar: `/System/Library/CoreServices/Menu Extras`.
+
+To rearrange icons press Command (⌘) key, and drag it with mouse. To remove simply drag icon out of the menu bar.
