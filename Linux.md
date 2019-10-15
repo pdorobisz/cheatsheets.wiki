@@ -17,4 +17,10 @@ options hid_apple fnmode=2
 options hid_apple swap_opt_cmd=1
 ```
 
+and execute:
+
+```
+sudo update-initramfs -u -k all
+```
+
 More info: https://wiki.archlinux.org/index.php/Apple_Keyboard
