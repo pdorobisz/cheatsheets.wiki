@@ -65,3 +65,5 @@ addn-hosts=/etc/hosts
 sudo systemctl stop NetworkManager
 sudo systemctl start NetworkManager
 ```
+
+Now NetworkManager will start `dnsmasq` server on 127.0.1.1 interface and configure it via DBus. It will also set 127.0.1.1 as a DNS server in `/etc/resolv.conf`. This server can be also specified as DNS server in VPN connection's settings if there's a DNS server inside the network you connecting to that should be used only for resolving internal hosts.
