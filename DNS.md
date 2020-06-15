@@ -1,16 +1,18 @@
 # DNS (Domain Name System)
 
-Types of DNS servers:
+## Types of DNS servers
+
+Types:
 * Recursive resolvers
 * Root DNS servers
 * Top-level DNS servers
 * Authoritative DNS servers
 
-## Recursive resolvers
+### Recursive resolvers
 
 Responds for requests from clients and tracks down DNS record. Usually provided by ISP, other examples: Google (8.8.8.8, 8.8.4.4), OpenDNS. It uses iterative or recursive types of queries to find domain's IP address by quering root and top-level servers. Uses cache to store query results for future use.
 
-## Root servers
+### Root servers
 
 Responsible for root domain (labelled as an empty string), return addresses of top-level servers (e.g. .com, .org, .pl).
 
@@ -18,13 +20,21 @@ There are 13 logical root servers named from _a.root-servers.net_ to _m.root-ser
 
 List of root-servers: http://www.root-servers.org/
 
-## Top-level servers
+### Top-level servers
 
 Maintain information about top-level domains (ccTLD - country codes, gTLD - generic). For example for _com._ domain these are _a.gtld-servers.net._ to _m.gtld-servers.net._.
 
-## Authoritative servers
+### Authoritative servers
 
 Contain information specific to the domain name it serves.
+
+## DNS zones
+
+DNS zone is a part of domain namespace managed by single entity (e.g. organization or company). Organizations can either manage names themselves or delegate management to organizations which form another zone. For example `mycompany.com` can form a DNS zone which manages subdomains like `blog.mycompany.com` or `docs.mycompany.com` but it delegates `payments.mycompany.com` to separate DNS zone.
+
+DNS zones are described by zone files which contain mappings between domain names, IP addresses and other resources, organized in the form of resource records (RR). Eeach line in this file represents a DNS resource record and file has to start with two mandatory records: TTL and SOA (Start of Authority).
+
+DNS servers use AXFR queries to transfer zones between themselves. 
 
 ## Important DNS records
 
