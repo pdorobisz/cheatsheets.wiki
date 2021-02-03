@@ -35,6 +35,22 @@ Don't use `dig`/`host`/`nslookup` for testing how OS uses DNS servers as they do
 
 ***
 
+# Bluetooth
+
+## Audio codecs
+
+* SBC - standard codec, supported by all devices, lower quality audio
+* aptX - high quality audio codec, used on Android
+* ACC - high quality audio codec, used on iOS devices
+
+## Checking which audio codec is used
+
+**Using Bluetooth Explorer**
+
+Download [Additional Tools for Xcode 11.4](https://download.developer.apple.com/Developer_Tools/Additional_Tools_for_Xcode_11.4/Additional_Tools_for_Xcode_11.4.dmg) (later versions don't have Bluetooth Explorer) and run Bluetooth Explorer. Select _Tools > Audio Graphs..._ and play some music to bluetooth device. _Active Audio Codec_ at the bottom left will show which codec is used.
+
+***
+
 # Power management
 
 Power management is done by `System Preferences > Energy Saver` but advanced power management settings can be manipulated only by `pmset` command line tool. All changes made through `pmset` are done per-system, not per-user so it must be run as root in order to modify any settings.
