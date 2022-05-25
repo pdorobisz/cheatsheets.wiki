@@ -115,3 +115,11 @@ allowed values:
 List of menu extras that can be added to menu bar: `/System/Library/CoreServices/Menu Extras`.
 
 To rearrange icons press Command (⌘) key, and drag it with mouse. To remove simply drag icon out of the menu bar.
+
+***
+
+# Java
+
+`/Library/Java/JavaVirtualMachines/` is a location expected by macOS to look for java installations.
+
+macOS already comes with `/usr/bin/java` command which is a wrapper tool that will use Java version pointed by `JAVA_HOME` variable. If not set it will look for highest Java version under `/Library/Java/JavaVirtualMachines/`.
