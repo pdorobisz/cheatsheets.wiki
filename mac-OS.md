@@ -108,6 +108,8 @@ allowed values:
 * 1 - use high-performance card only
 * 2 - enable automatic switching
 
+***
+
 # Menu bar
 
 List of menu extras that can be added to menu bar: `/System/Library/CoreServices/Menu Extras`.
