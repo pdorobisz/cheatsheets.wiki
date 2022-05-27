@@ -120,6 +120,10 @@ To rearrange icons press Command (⌘) key, and drag it with mouse. To remove si
 
 # Java
 
-`/Library/Java/JavaVirtualMachines/` is a location expected by macOS to look for java installations.
+`/Library/Java/JavaVirtualMachines/` is a location expected by macOS's `java_home` tool to look for java installations:
+
+```
+/usr/libexec/java_home -V
+```
 
 macOS already comes with `/usr/bin/java` command which is a wrapper tool that will use Java version pointed by `JAVA_HOME` variable. If not set it will look for highest Java version under `/Library/Java/JavaVirtualMachines/`.
