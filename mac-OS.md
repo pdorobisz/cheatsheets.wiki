@@ -137,8 +137,15 @@ brew install openjdk@8
 
 # add symlinks for Java wrappers to find them
 sudo ln -sfn /usr/local/opt/openjdk@8/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk-8.jdk
-sudo ln -sfn /usr/local/opt/openjdk@8/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk-8.jdk
+sudo ln -sfn /usr/local/opt/openjdk@11/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk-11.jdk
+
+# add aliases to ~/.zshrc or ~/.bash.rc or ~/.profile
+alias set-java-11="export JAVA_HOME=`/usr/libexec/java_home -v11`"
+alias set-java-8="export JAVA_HOME=`/usr/libexec/java_home -v1.8`"
 
 # set JAVA_HOME to version you want to use
 export JAVA_HOME=$(/usr/libexec/java_home -v1.8)
+
+# verify that correct java version is used
+java -version
 ```
