@@ -1,11 +1,19 @@
 ## Checking open ports
 
+Using `lsof`:
+
 ```
 # list all TCP ports in 'LISTEN' state
 sudo lsof -nP -iTCP -sTCP:LISTEN
 
 # check process listening on port 3306
 sudo lsof -nP -iTCP:3306 -sTCP:LISTEN
+```
+
+Using `netstat`:
+```
+# list all TCP and UDP ports
+sudo netstat -tunlp
 ```
 
 ## Scanning network and ports
