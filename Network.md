@@ -1,3 +1,13 @@
+## Checking open ports
+
+```
+# list all TCP ports in 'LISTEN' state
+sudo lsof -nP -iTCP -sTCP:LISTEN
+
+# check process listening on port 3306
+sudo lsof -nP -iTCP:3306 -sTCP:LISTEN
+```
+
 ## Scanning network and ports
 
 ```
