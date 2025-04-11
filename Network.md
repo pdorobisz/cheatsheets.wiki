@@ -26,6 +26,7 @@ sudo netstat -tunlp
 # list all TCP connections (MacOS)
 # -a - show sockets in all states
 # -n - prevent hostname resolution
+# -p - protocol (as in /etc/protocols)
 netstat -an -p tcp
 ```
 
