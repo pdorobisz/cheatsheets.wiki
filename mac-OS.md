@@ -16,6 +16,17 @@ _Console_ is the app to view logs.
 
 # DNS
 
+## View DNS configuration
+
+```sh
+scutil --dns
+```
+
+output:
+* `nameserver` — the IP address of a DNS server used by resolver
+* `search domain[0] : example.com` - append this domain to unqualified names (e.g. when typing `wiki` resolver tries `wiki.example.com`)
+* `domain : local` - scope resolver to this suffix only (any name ending in `.local` goes to this resolver)
+
 ## Different DNS servers for different domains
 
 Create `/etc/resolver/mydomain` file:
