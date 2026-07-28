@@ -27,6 +27,17 @@ output:
 * `search domain[0] : example.com` - append this domain to unqualified names (e.g. when typing `wiki` resolver tries `wiki.example.com`)
 * `domain : local` - scope resolver to this suffix only (any name ending in `.local` goes to this resolver)
 
+scoped resolver:
+
+```
+resolver #1
+  nameserver[0] : 8.8.8.8
+  if_index : 14 (en0)
+  flags    : Scoped, Request A records
+```
+
+Only requests that explicitly bind to `en0` interface (e.g. `ping -b en0 test.com`) use this resolver.
+
 ## Different DNS servers for different domains
 
 Create `/etc/resolver/mydomain` file:
