@@ -14,6 +14,19 @@ _Console_ is the app to view logs.
 
 ***
 
+# Network
+
+List available network devices
+
+```sh
+networksetup -listallnetworkservices
+
+# with device names (e.g. en0)
+networksetup -listallhardwareports
+```
+
+***
+
 # DNS
 
 ## View DNS configuration
@@ -37,6 +50,15 @@ resolver #1
 ```
 
 Only requests that explicitly bind to `en0` interface (e.g. `ping -b en0 test.com`) use this resolver.
+
+## Set DNS
+
+```sh
+networksetup -listallnetworkservices                     # find the exact name, e.g. "Wi-Fi"
+sudo networksetup -setdnsservers "Wi-Fi" 8.8.8.8 8.8.4.4 # use the name
+sudo dscacheutil -flushcache
+sudo killall -HUP mDNSResponder
+```
 
 ## Different DNS servers for different domains
 
