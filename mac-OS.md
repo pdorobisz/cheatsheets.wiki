@@ -1,6 +1,6 @@
 # Logs
 
-Log files locations:
+Old log files locations:
 
 * System Log Folder: /var/log
 * System Log: /var/log/system.log
@@ -10,7 +10,79 @@ Log files locations:
 * User Application Logs: ~/Library/Logs
 * User Reports: ~/Library/Logs/DiagnosticReports
 
-_Console_ is the app to view logs.
+Since macOS Sierra there is one log system: Unified Logging. It stores data in following locations:
+
+* /var/db/diagnostics/
+* /var/db/uuidtext/
+* /var/db/diagnostics  
+
+## Viewing logs
+
+_Console_ app and `log` command are used to view logs.
+
+```sh
+# show logs from a given time period
+log show --last 5m
+log show --start "2026-08-04 09:00:00" --end "2026-08-04 09:15:00"
+log show --last boot
+log show --today
+
+# log levels (by default you only get default, error, and fault)
+log show --info --debug
+
+# output formats
+log show --style syslog
+log show --style compact
+log show --style json # show as JSON array, slow
+log show --style ndjson # newline-delimited JSON
+
+# filtering
+log show --predicate 'subsystem == "com.apple.network" AND category == "connection"'
+log show --predicate 'process LIKE "com.apple.*"'
+
+# live logs
+log stream
+
+# snapshot logs and view them
+log collect --last 1h --output /tmp/collected.logarchive
+log show --archive /tmp/collected.logarchive
+
+# log statistics
+log stats --overview
+```
+
+### Predicate filtering
+
+Operators:
+
+* comparison: ==  !=  <  >  <=  >= IN (e.g. `process IN {"wifid","airportd"}`)
+* boolean: AND OR NOT
+* text: CONTAINS  BEGINSWITH  ENDSWITH  LIKE  MATCHES
+* case sensitivity: [c] [d] (e.g. `eventMessage CONTAINS[c] "certificate"`)
+
+Fields to filter on:
+
+* eventMessage
+* subsystem - major functional area, e.g. an app
+* category - segregates specific areas within a subsystem
+* process
+* processImagePath
+* sender
+* messageType
+* eventType
+
+Useful predicates:
+
+| Area | Filters |
+| ----------- |--------------|
+| AirDrop | `subsystem = "com.apple.sharing" AND category == "AirDrop"` |
+| Network | `subsystem = "com.apple.network" AND category == "connection"` |
+| DNS | `subsystem = "com.apple.mDNSResponder"` `process == "mDNSResponder"` |
+| Wifi | `subsystem = "com.apple.wifi"` |
+| Bluetooth | `subsystem = "com.apple.bluetooth"` `process == "bluetoothd"` |
+| Power Management | `subsystem = "com.apple.powerd"` `process == "powerd"` |
+| Launchd | `subsystem = "com.apple.xpc.launchd"` `process == "launchd"` |
+| Login | `subsystem = "com.apple.login"` |
 
 ***
 
