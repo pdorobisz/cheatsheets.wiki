@@ -86,6 +86,21 @@ Useful predicates:
 
 ***
 
+# Services
+
+Daemons and agents are managed by `launchd` which is controlled by `launchctl`.
+* Daemon - a system-wide service of which there is one instance for all clients
+* Agent - a service that runs on a per-user basis
+
+Services are defined as plist filtes in following locations:
+* ~/Library/LaunchAgents - Per-user agents provided by the user.
+* /Library/LaunchAgents - Per-user agents provided by the administrator.
+* /Library/LaunchDaemons - System-wide daemons provided by the administrator.
+* /System/Library/LaunchAgents - Per-user agents provided by Apple.
+* /System/Library/LaunchDaemons - System-wide daemons provided by Apple.
+
+***
+
 # Network
 
 List available network devices
